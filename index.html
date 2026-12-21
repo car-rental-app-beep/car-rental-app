@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>إدارة التأجير — تطبيق إدارة شركات تأجير السيارات</title>
+<meta name="description" content="تطبيق أندرويد لإدارة تأجير السيارات: السيارات والزبناء والمصاريف والأرباح مع تنبيهات ذكية. بالعربية والفرنسية.">
+<meta name="theme-color" content="#0b4a52">
+<meta property="og:title" content="إدارة التأجير">
+<meta property="og:description" content="أدِر سياراتك وزبناءك وأرباحك من هاتفك.">
+<meta property="og:image" content="assets/icon.png">
+<link rel="icon" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"إدارة التأجير","operatingSystem":"Android","applicationCategory":"BusinessApplication","inLanguage":["ar","fr"]}</script>
+<style>
+:root{--teal9:#0b4a52;--teal:#12767f;--amber:#f6a623;--bg:#eef4f4;--surf:#fff;--ink:#10272b;--mute:#4f6b70;--line:#d5e2e3;--soft:#fff1cf;--r:22px}
+[data-theme=dark]{--bg:#0a1a1d;--surf:#11292d;--ink:#e8f2f2;--mute:#9bb6ba;--line:#1e3d42;--soft:#3a2f12}
+[hidden]{display:none!important}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{font-family:Tajawal,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.7;font-size:17px;transition:background .3s,color .3s}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+.wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+header{position:fixed;inset:0 0 auto;z-index:20;transition:background .3s,box-shadow .3s}
+header.sc{background:var(--teal9);box-shadow:0 4px 24px #0004}
+nav{display:flex;align-items:center;gap:20px;height:68px;color:#fff}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;margin-inline-end:auto}
+.brand img{width:38px;height:38px;border-radius:11px}
+nav .lk{display:none;font-weight:500;opacity:.88}
+nav .lk:hover{opacity:1}
+@media(min-width:900px){nav .lk{display:block}}
+.ib{height:38px;min-width:38px;padding:0 12px;border-radius:19px;border:1.5px solid #ffffff55;background:transparent;color:#fff;font:700 14px Tajawal,sans-serif;cursor:pointer;transition:background .2s}
+.ib:hover{background:#ffffff22}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:54px;padding:0 28px;border-radius:27px;font-weight:700;font-size:17px;border:2px solid transparent;cursor:pointer;transition:transform .2s,box-shadow .2s,background .2s;font-family:inherit}
+.btn.p{background:var(--amber);color:#2a1c00;box-shadow:0 8px 24px #f6a62344}
+.btn.p:hover{transform:translateY(-3px);box-shadow:0 12px 30px #f6a62366}
+.btn.o{border-color:#ffffff66;color:#fff}.btn.o:hover{background:#ffffff1f}
+nav .btn{height:40px;padding:0 18px;font-size:15px;display:none}
+@media(min-width:600px){nav .btn{display:inline-flex}}
+.hero{background:radial-gradient(120% 90% at 80% 0,#1b8e98 0,var(--teal) 35%,var(--teal9) 100%);color:#fff;padding:120px 0 0;border-radius:0 0 56px 56px;position:relative}
+.hg{display:grid;gap:40px;align-items:center}
+@media(min-width:860px){.hg{grid-template-columns:1.1fr .9fr}}
+.hero h1{font-size:clamp(34px,5.4vw,58px);line-height:1.25;font-weight:800;margin:0 0 18px}
+.hero p.s{font-size:19px;opacity:.9;max-width:34em;margin-bottom:30px}
+.tag{display:inline-block;background:#ffffff1f;border-radius:20px;padding:4px 16px;font-size:15px;margin-bottom:20px}
+.cta{display:flex;flex-wrap:wrap;gap:14px}
+.note{margin-top:16px;font-size:14px;opacity:.75;min-height:22px}
+.pv{display:flex;justify-content:center;position:relative;margin-bottom:-90px}
+.phone{position:relative;width:min(290px,72vw);aspect-ratio:900/1827;border:9px solid #0a1a1d;border-radius:40px;overflow:hidden;background:#0a1a1d;box-shadow:0 40px 80px #0007,0 0 0 2px #ffffff22}
+.phone img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s}
+.phone img.on{opacity:1}
+.fl{position:absolute;background:var(--surf);color:var(--ink);border-radius:16px;padding:10px 16px;font-weight:700;font-size:15px;box-shadow:0 14px 34px #0004;animation:fl 5s ease-in-out infinite;white-space:nowrap}
+.fl b{color:var(--teal);font-size:22px;margin-inline-end:6px}
+.f1{top:16%;inset-inline-start:-4%}.f2{bottom:30%;inset-inline-end:-2%;animation-delay:-2.5s}
+@keyframes fl{50%{transform:translateY(-12px)}}
+@media(max-width:480px){.f1{inset-inline-start:-1%}.f2{inset-inline-end:0}}
+section{padding:90px 0}
+.hero+section{padding-top:170px}
+h2{font-size:clamp(28px,4vw,40px);line-height:1.3;font-weight:800;margin-bottom:12px}
+.lead{color:var(--mute);max-width:36em;margin-bottom:44px}
+.fg{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(290px,1fr))}
+.ft{background:var(--surf);border:1px solid var(--line);border-radius:var(--r);padding:28px;transition:transform .25s,border-color .25s}
+.ft:hover{transform:translateY(-5px);border-color:var(--teal)}
+.ft:nth-child(1),.ft:nth-child(4){border-radius:34px 10px 34px 10px}
+.ic{width:52px;height:52px;border-radius:15px;background:var(--teal9);display:grid;place-items:center;margin-bottom:16px}
+.ft:nth-child(2) .ic,.ft:nth-child(5) .ic{background:var(--amber)}
+.ic svg{width:26px;height:26px;stroke:#fff;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ft:nth-child(2) .ic svg,.ft:nth-child(5) .ic svg{stroke:#2a1c00}
+.ft h3{font-size:20px;margin-bottom:6px}.ft p{color:var(--mute);font-size:16px}
+.steps{display:grid;gap:18px;counter-reset:s;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.st{counter-increment:s;padding:26px;border-radius:var(--r);background:var(--soft);position:relative}
+.st::before{content:counter(s);display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--teal9);color:#fff;font-weight:800;margin-bottom:14px}
+.st h3{margin-bottom:4px}.st p{color:var(--mute);font-size:16px}
+#screens{background:var(--surf)}
+.sg{display:grid;gap:50px;align-items:center}
+@media(min-width:860px){.sg{grid-template-columns:.8fr 1.2fr}}
+.sg .phone{margin-inline:auto;border-color:#10272b}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.tb{border:1.5px solid var(--line);background:transparent;color:var(--ink);border-radius:22px;padding:7px 20px;font:700 16px Tajawal,sans-serif;cursor:pointer;transition:all .2s}
+.tb:hover{border-color:var(--teal)}
+.tb[aria-selected=true]{background:var(--teal9);border-color:var(--teal9);color:#fff}
+.td{min-height:110px}.td h3{font-size:24px;margin-bottom:6px}.td p{color:var(--mute)}
+.td.sw{animation:sw .35s}
+@keyframes sw{from{opacity:0;transform:translateY(8px)}}
+.faq{max-width:760px}
+details{background:var(--surf);border:1px solid var(--line);border-radius:18px;margin-bottom:12px;overflow:hidden}
+summary{cursor:pointer;padding:18px 22px;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:24px;line-height:1;color:var(--teal);transition:transform .25s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{padding:0 22px 20px;color:var(--mute)}
+#download{background:var(--teal9);color:#fff;border-radius:56px 56px 0 0;text-align:center}
+#download .lead{color:#ffffffcc;margin-inline:auto}
+#download .cta{justify-content:center}
+.ct{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:34px}
+.ct a{border:1.5px solid #ffffff44;border-radius:24px;padding:8px 22px;font-weight:500}
+.ct a:hover{background:#ffffff1f}
+.logo{width:92px;height:92px;border-radius:26px;margin:0 auto 24px;box-shadow:0 16px 40px #0006}
+footer{background:var(--teal9);color:#ffffffaa;padding:0 0 34px;font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;border-top:1px solid #ffffff22;padding-top:24px}
+.js .hero .hg>*{animation:in .8s both}.js .hero .pv{animation-delay:.15s}
+@keyframes in{from{opacity:0;transform:translateY(24px)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header id="hd"><div class="wrap"><nav>
+ <a class="brand" href="#top"><img src="assets/icon.png" alt="" width="38" height="38"><span data-i="name"></span></a>
+ <a class="lk" href="#features" data-i="n1"></a><a class="lk" href="#how" data-i="n2"></a><a class="lk" href="#screens" data-i="n3"></a><a class="lk" href="#faq" data-i="n4"></a>
+ <button class="ib" id="th" aria-label="Theme"><svg width="16" height="16" viewBox="0 0 24 24" style="vertical-align:middle"><circle cx="12" cy="12" r="9" fill="none" stroke="#fff" stroke-width="2.4"/><path d="M12 3a9 9 0 0 0 0 18z" fill="#fff"/></svg></button>
+ <button class="ib" id="lg" aria-label="Language">Français</button>
+ <a class="btn p dl" href="#download" data-i="dl"></a>
+</nav></div></header>
+
+<main id="top">
+<div class="hero"><div class="wrap hg">
+ <div>
+  <span class="tag" data-i="tag"></span>
+  <h1 data-i="h1"></h1>
+  <p class="s" data-i="sub"></p>
+  <div class="cta"><a class="btn p dl" href="#download" data-i="dl"></a><a class="btn o" href="#features" data-i="more"></a></div>
+  <p class="note" id="note"></p>
+ </div>
+ <div class="pv">
+  <div class="phone" id="hp"><img class="on" src="assets/s1.webp" width="900" height="1827" alt="" data-a="a1" fetchpriority="high"></div>
+  <div class="fl f1"><b>3</b><span data-i="fa"></span></div>
+  <div class="fl f2"><b>2</b><span data-i="fb"></span></div>
+ </div>
+</div></div>
+
+<section id="features"><div class="wrap">
+ <h2 data-i="fh"></h2><p class="lead" data-i="fl"></p>
+ <div class="fg">
+  <article class="ft"><div class="ic"><svg viewBox="0 0 24 24"><path d="M5 17h14M3 13l2-6h14l2 6v4H3zM7 17v2M17 17v2"/></svg></div><h3 data-i="f1t"></h3><p data-i="f1d"></p></article>
+  <article class="ft"><div class="ic"><svg viewBox="0 0 24 24"><path d="M6 9a6 6 0 0 1 12 0c0 6 3 7 3 7H3s3-1 3-7zM10 20a2 2 0 0 0 4 0"/></svg></div><h3 data-i="f2t"></h3><p data-i="f2d"></p></article>
+  <article class="ft"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-4 3-6 7-6s7 2 7 6M16 4.5a3.5 3.5 0 0 1 0 7M22 20c0-3-1.5-5-4-5.7"/></svg></div><h3 data-i="f3t"></h3><p data-i="f3d"></p></article>
+  <article class="ft"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 11h18M16 15h2"/></svg></div><h3 data-i="f4t"></h3><p data-i="f4d"></p></article>
+  <article class="ft"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div><h3 data-i="f5t"></h3><p data-i="f5d"></p></article>
+  <article class="ft"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></div><h3 data-i="f6t"></h3><p data-i="f6d"></p></article>
+ </div>
+</div></section>
+
+<section id="how" style="padding-top:20px"><div class="wrap">
+ <h2 data-i="hh"></h2><p class="lead" data-i="hl"></p>
+ <div class="steps">
+  <div class="st"><h3 data-i="s1t"></h3><p data-i="s1d"></p></div>
+  <div class="st"><h3 data-i="s2t"></h3><p data-i="s2d"></p></div>
+  <div class="st"><h3 data-i="s3t"></h3><p data-i="s3d"></p></div>
+ </div>
+</div></section>
+
+<section id="screens"><div class="wrap">
+ <h2 data-i="sh"></h2><p class="lead" data-i="sl"></p>
+ <div class="sg">
+  <div class="phone" id="sp">
+   <img class="on" src="assets/s1.webp" width="900" height="1827" alt="" data-a="a1" loading="lazy">
+   <img src="assets/s2.webp" width="900" height="1827" alt="" data-a="a2" loading="lazy">
+   <img src="assets/s3.webp" width="900" height="1827" alt="" data-a="a3" loading="lazy">
+   <img src="assets/s4.webp" width="900" height="1827" alt="" data-a="a4" loading="lazy">
+   <img src="assets/s5.webp" width="900" height="1827" alt="" data-a="a5" loading="lazy">
+  </div>
+  <div>
+   <div class="tabs" role="tablist" id="tabs"></div>
+   <div class="td" id="td" role="tabpanel" aria-live="polite"></div>
+  </div>
+ </div>
+</div></section>
+
+<section id="faq"><div class="wrap">
+ <h2 data-i="qh"></h2><div class="faq" id="fq" style="margin-top:30px"></div>
+</div></section>
+
+<section id="download"><div class="wrap">
+ <img class="logo" src="assets/icon.png" alt="" width="92" height="92" loading="lazy">
+ <h2 data-i="dh"></h2><p class="lead" data-i="dl2"></p>
+ <div class="cta"><a class="btn p dl" id="d1" href="#download" data-i="dl"></a><a class="btn o" id="d2" hidden data-i="apk"></a></div>
+ <div class="ct"><a id="wa" data-cfg="WA" data-i="wa"></a><a id="ml" data-cfg="MAIL" data-i="ml"></a></div>
+</div></section>
+</main>
+<footer><div class="wrap"><span data-i="cr"></span><a href="privacy.html" data-i="pv"></a></div></footer>
+
+<script>
+document.documentElement.classList.add("js");
+/* ===== إعدادات الصفحة: عدّل هذه القيم فقط ===== */
+const C={PLAY:"",APK:"https://github.com/car-rental-app-beep/car-rental-app/releases/latest/download/App.apk",WA:"22242492068",MAIL:""}; // PLAY: رابط Google Play · APK: رابط ملف APK · WA: رقم واتساب بصيغة 222XXXXXXXX · MAIL: البريد
+const T={ar:{
+name:"إدارة التأجير",n1:"المميزات",n2:"كيف يعمل",n3:"لقطات",n4:"الأسئلة",dl:"حمّل التطبيق",apk:"تنزيل ملف APK",more:"اكتشف المميزات",
+title:"إدارة التأجير — تطبيق إدارة شركات تأجير السيارات",desc:"تطبيق أندرويد لإدارة تأجير السيارات: السيارات والزبناء والمصاريف والأرباح مع تنبيهات ذكية. بالعربية والفرنسية.",
+tag:"لأجهزة أندرويد · عربي وفرنسي",h1:"أدِر شركة تأجير السيارات من هاتفك",sub:"سياراتك وزبناؤك ومصاريفك وأرباحك في تطبيق واحد، مع تنبيهات تذكّرك بالصيانة والتأمين وتأخر الإرجاع.",
+fa:"سيارات متاحة",fb:"سيارات مؤجرة",note:"التطبيق متاح حالياً لأجهزة أندرويد فقط.",
+fh:"كل ما تحتاجه لإدارة التأجير",fl:"أدوات بسيطة تغنيك عن الدفاتر وجداول الحسابات.",
+f1t:"السيارات والحجوزات",f1d:"اعرف في لحظة أي سيارة مؤجرة وأيها متاحة وأيها تنتهي إجارتها قريباً. ابحث بالاسم أو برقم اللوحة.",
+f2t:"تنبيهات ذكية",f2d:"تنبيه عند موعد تغيير الزيت أو انتهاء التأمين أو تأخر إرجاع سيارة، قبل أن يتحول التأخير إلى خسارة.",
+f3t:"ملفات الزبناء",f3d:"سجّل كل زبون بفئته وعدد إيجاراته وصور وثائقه، وابحث عنه بالاسم أو الهاتف.",
+f4t:"المصاريف والدخل",f4d:"أضف مصاريف كل سيارة وتابع الدخل والأرباح لكل شهر أو للفترة كلها.",
+f5t:"تقارير الأرباح",f5d:"ملخص واضح لربح شركتك: صافي سياراتك، وحصتك من سيارات الغير، والرواتب والمصاريف الإضافية.",
+f6t:"عربي وفرنسي",f6d:"اختر لغة التطبيق، واكتب اسم شركتك، وحدّد عملتك من الإعدادات.",
+hh:"ابدأ في ثلاث خطوات",hl:"من التثبيت إلى أول تقرير أرباح في دقائق.",
+s1t:"حمّل وفعّل",s1d:"ثبّت التطبيق وفعّل الاشتراك بمفتاح التفعيل.",s2t:"أضف سياراتك وزبناءك",s2d:"سجّل سياراتك المملوكة وسيارات الغير وزبناءك.",s3t:"تابع أرباحك",s3d:"سجّل المصاريف وراجع التقارير الشهرية والإجمالية.",
+sh:"من داخل التطبيق",sl:"تصفّح أقسام التطبيق الخمسة.",
+tabs:[["السيارات","لوحة رئيسية تعرض عدد السيارات المؤجرة والمتاحة والتي تنتهي إجارتها قريباً، مع قائمة التنبيهات وبحث سريع."],["الزبناء","قائمة زبنائك مع فئة كل زبون وعدد إيجاراته ووثائقه المصورة، وزر لإضافة زبون جديد."],["المصاريف","الدخل والمصاريف والأرباح لكل شهر ولكل سيارة، مع إضافة مصروف في خطوة واحدة."],["التقارير","ملخص ربح الشركة: صافي السيارات المملوكة وحصة الشركة من سيارات الغير وصافي الربح."],["الإعدادات","تفعيل الاشتراك وتجديده عبر واتساب، واسم الشركة والعملة واللغة."]],
+a1:"شاشة السيارات",a2:"شاشة الزبناء",a3:"شاشة المصاريف",a4:"شاشة التقارير",a5:"شاشة الإعدادات",
+qh:"أسئلة شائعة",
+q:[["كيف يعمل الاشتراك؟","يعمل التطبيق باشتراك يُفعَّل بمفتاح تفعيل، ويظهر لك في التطبيق عدد الأيام المتبقية. يمكنك تجديده بسهولة عبر واتساب."],["على أي أجهزة يعمل؟","على هواتف أندرويد حالياً."],["هل يدعم الفرنسية؟","نعم، يمكنك اختيار العربية أو الفرنسية من إعدادات التطبيق."],["هل أستطيع إدارة سيارات الغير؟","نعم، يحسب التقرير حصة شركتك من سيارات الغير بشكل منفصل عن صافي سياراتك المملوكة."],["هل أستطيع تغيير العملة واسم الشركة؟","نعم، من قسم الإعدادات."]],
+dh:"نظّم شركتك اليوم",dl2:"حمّل التطبيق وابدأ بإضافة سياراتك الأولى.",wa:"واتساب",ml:"البريد الإلكتروني",cr:"© 2026 إدارة التأجير. جميع الحقوق محفوظة.",pv:"سياسة الخصوصية",ios:"نسخة آيفون غير متوفرة حالياً."},
+fr:{
+name:"Gestion Location",n1:"Fonctionnalités",n2:"Fonctionnement",n3:"Aperçu",n4:"FAQ",dl:"Télécharger l’app",apk:"Télécharger l’APK",more:"Découvrir",
+title:"Gestion Location — l’application pour loueurs de voitures",desc:"Application Android de gestion de location de voitures : véhicules, clients, dépenses et bénéfices, avec alertes intelligentes. En arabe et en français.",
+tag:"Pour Android · Arabe et français",h1:"Gérez votre agence de location depuis votre téléphone",sub:"Véhicules, clients, dépenses et bénéfices réunis dans une seule application, avec des alertes pour l’entretien, l’assurance et les retards de retour.",
+fa:"véhicules disponibles",fb:"véhicules loués",note:"L’application est disponible uniquement sur Android pour le moment.",
+fh:"Tout pour gérer vos locations",fl:"Des outils simples qui remplacent cahiers et tableurs.",
+f1t:"Véhicules et réservations",f1d:"Voyez d’un coup d’œil les véhicules loués, disponibles ou bientôt à rendre. Recherche par nom ou par plaque.",
+f2t:"Alertes intelligentes",f2d:"Vidange, assurance expirée, retard de retour : soyez prévenu avant que le retard ne coûte de l’argent.",
+f3t:"Fiches clients",f3d:"Enregistrez chaque client avec sa catégorie, son nombre de locations et ses documents photographiés.",
+f4t:"Dépenses et revenus",f4d:"Ajoutez les dépenses de chaque véhicule et suivez revenus et bénéfices par mois ou au total.",
+f5t:"Rapports de bénéfices",f5d:"Un résumé clair : net de vos véhicules, part sur les véhicules de tiers, salaires et frais supplémentaires.",
+f6t:"Arabe et français",f6d:"Choisissez la langue, le nom de votre société et votre devise dans les paramètres.",
+hh:"Prêt en trois étapes",hl:"De l’installation au premier rapport de bénéfices en quelques minutes.",
+s1t:"Installez et activez",s1d:"Installez l’application et activez l’abonnement avec votre clé.",s2t:"Ajoutez véhicules et clients",s2d:"Enregistrez vos véhicules, ceux de tiers et vos clients.",s3t:"Suivez vos bénéfices",s3d:"Saisissez les dépenses et consultez les rapports mensuels et globaux.",
+sh:"Dans l’application",sl:"Parcourez les cinq sections de l’application.",
+tabs:[["Véhicules","Le tableau de bord affiche les véhicules loués, disponibles et bientôt à rendre, avec les alertes et une recherche rapide."],["Clients","La liste de vos clients avec leur catégorie, leur nombre de locations et leurs documents, et un bouton pour en ajouter."],["Dépenses","Revenus, dépenses et bénéfices par mois et par véhicule, avec ajout d’une dépense en une étape."],["Rapports","Le résumé du bénéfice : net des véhicules possédés, part de la société sur les véhicules de tiers et bénéfice net."],["Paramètres","Activation de l’abonnement et renouvellement via WhatsApp, nom de la société, devise et langue."]],
+a1:"Écran des véhicules",a2:"Écran des clients",a3:"Écran des dépenses",a4:"Écran des rapports",a5:"Écran des paramètres",
+qh:"Questions fréquentes",
+q:[["Comment fonctionne l’abonnement ?","L’application fonctionne par abonnement activé avec une clé. Les jours restants sont affichés dans l’application et le renouvellement se fait facilement par WhatsApp."],["Sur quels appareils ?","Sur les téléphones Android pour le moment."],["L’application est-elle en français ?","Oui, choisissez l’arabe ou le français dans les paramètres."],["Puis-je gérer des véhicules de tiers ?","Oui, le rapport calcule la part de votre société sur les véhicules de tiers séparément du net de vos véhicules."],["Puis-je changer la devise et le nom de la société ?","Oui, depuis les paramètres."]],
+dh:"Organisez votre agence dès aujourd’hui",dl2:"Téléchargez l’application et ajoutez votre premier véhicule.",wa:"WhatsApp",ml:"E-mail",cr:"© 2026 Gestion Location. Tous droits réservés.",pv:"Politique de confidentialité",ios:"La version iPhone n’est pas disponible pour le moment."}};
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+let L="ar",ti=0,timer;
+try{L=localStorage.getItem("lang")||(/^fr/i.test(navigator.language)?"fr":"ar")}catch(e){}
+function setLang(l){
+ L=l;const t=T[l],h=document.documentElement;h.lang=l;h.dir=l==="ar"?"rtl":"ltr";
+ try{localStorage.setItem("lang",l)}catch(e){}
+ $$("[data-i]").forEach(e=>e.textContent=t[e.dataset.i]);
+ $$("[data-a]").forEach(e=>e.alt=t[e.dataset.a]);
+ document.title=t.title;$('meta[name=description]').content=t.desc;
+ $("#lg").textContent=l==="ar"?"Français":"العربية";$("#lg").lang=l==="ar"?"fr":"ar";
+ $("#note").textContent=/iPhone|iPad/.test(navigator.userAgent)?t.ios:t.note;
+ $("#tabs").innerHTML=t.tabs.map((x,i)=>`<button class="tb" role="tab" data-k="${i}" aria-selected="${i===ti}">${x[0]}</button>`).join("");
+ $$(".tb").forEach(b=>b.onclick=()=>{show(+b.dataset.k);clearInterval(timer)});
+ $("#fq").innerHTML=t.q.map(x=>`<details><summary>${x[0]}</summary><p>${x[1]}</p></details>`).join("");
+ show(ti,true);
+}
+function show(i,quiet){
+ ti=i;const t=T[L];
+ $$(".tb").forEach((b,k)=>b.setAttribute("aria-selected",k===i));
+ $$("#sp img").forEach((m,k)=>m.classList.toggle("on",k===i));
+ const d=$("#td");d.innerHTML=`<h3>${t.tabs[i][0]}</h3><p>${t.tabs[i][1]}</p>`;
+ if(!quiet){d.classList.remove("sw");void d.offsetWidth;d.classList.add("sw")}
+}
+function auto(){timer=setInterval(()=>show((ti+1)%5),5000)}
+$("#lg").onclick=()=>setLang(L==="ar"?"fr":"ar");
+/* theme */
+function setTheme(m){document.documentElement.dataset.theme=m;try{localStorage.setItem("theme",m)}catch(e){}}
+let th=null;try{th=localStorage.getItem("theme")}catch(e){}
+setTheme(th||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light"));
+$("#th").onclick=()=>setTheme(document.documentElement.dataset.theme==="dark"?"light":"dark");
+/* download links */
+const main=C.PLAY||C.APK;
+$$(".dl").forEach(a=>{if(main){a.href=main;if(!C.PLAY)a.setAttribute("download","")}});
+if(C.PLAY&&C.APK){const a=$("#d2");a.hidden=false;a.href=C.APK;a.setAttribute("download","")}
+const wa=$("#wa"),ml=$("#ml");
+C.WA?wa.href="https://wa.me/"+C.WA:wa.hidden=true;
+C.MAIL?ml.href="mailto:"+C.MAIL:ml.hidden=true;
+/* header + start */
+const hd=$("#hd");addEventListener("scroll",()=>hd.classList.toggle("sc",scrollY>30),{passive:true});
+setLang(L);
+const so=new IntersectionObserver(e=>{if(e[0].isIntersecting){if(!timer)auto()}else{clearInterval(timer);timer=0}},{threshold:.3});
+so.observe($("#sp"));
+</script>
+</body>
+</html>
